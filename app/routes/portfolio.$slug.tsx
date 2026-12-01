@@ -164,7 +164,8 @@ export default function PortfolioProjectPage() {
                     className="aspect-video w-full object-cover object-top"
                     loading="eager"
                     decoding="async"
-                    fetchPriority="high"
+                    // Lowercase: React 18 drops the camelCase prop with a warning.
+                    {...{ fetchpriority: "high" }}
                   />
                 </picture>
               </div>

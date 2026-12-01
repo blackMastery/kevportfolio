@@ -79,7 +79,8 @@ export default function Portfolio() {
                         className="h-full w-full object-cover object-top"
                         loading={priority ? "eager" : "lazy"}
                         decoding="async"
-                        fetchPriority={priority ? "high" : "auto"}
+                        // Lowercase: React 18 drops the camelCase prop with a warning.
+                        {...{ fetchpriority: priority ? "high" : "auto" }}
                       />
                     </picture>
                   </div>

@@ -183,7 +183,7 @@ setInterval(() => {
 }, RATE_LIMIT_WINDOW);
 
 // Main code entrypoint
-export const runWorkflow = async (workflow: WorkflowInput) => {
+const runWorkflow = async (workflow: WorkflowInput) => {
   return await withTrace("kev-bot", async () => {
     const state = {};
     const conversationHistory: AgentInputItem[] = workflow.conversation_history || [];
