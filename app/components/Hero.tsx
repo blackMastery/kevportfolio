@@ -3,8 +3,8 @@ import { motion, useReducedMotion } from "framer-motion";
 import { CALENDLY_URL } from "~/config/contact";
 import { Spotlight } from "@/components/ui/spotlight";
 
-// Kept in sync with the <link rel="preload"> in root.tsx — this is the LCP image.
-const HERO_PORTRAIT = "/img/kevon-cadogan-portrait-cutout.webp";
+// The homepage LCP image; _index.tsx preloads it via its `links` export.
+export const HERO_PORTRAIT = "/img/kevon-cadogan-portrait-cutout.webp";
 
 /** Headline figures mirror the numbers published on the /about facts section. */
 const STATS = [

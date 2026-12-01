@@ -1,10 +1,15 @@
-import type { MetaFunction } from "@remix-run/node";
+import type { LinksFunction, MetaFunction } from "@remix-run/node";
 import { motion } from "framer-motion";
 import Header from "~/components/Header";
-import Hero from "~/components/Hero";
+import Hero, { HERO_PORTRAIT } from "~/components/Hero";
 import HomeSections from "~/components/HomeSections";
 import Footer from "~/components/Footer";
 import { CALENDLY_URL, CONTACT_EMAIL } from "~/config/contact";
+
+// Preload only here: the portrait is the homepage LCP image and appears on no other page.
+export const links: LinksFunction = () => [
+  { rel: "preload", as: "image", href: HERO_PORTRAIT, type: "image/webp" },
+];
 
 export const meta: MetaFunction = () => {
   const title = "Software Engineer & Technology Consultant in Guyana | Kevon Cadogan";

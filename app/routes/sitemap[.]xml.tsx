@@ -24,17 +24,28 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   const responseHeaders = new Headers();
   const supabase = createServerClientHandler(request, responseHeaders);
 
-  const { data: posts } = await supabase
+  const { data: posts, error } = await supabase
     .from("posts")
-    .select("slug, published_at, updated_at")
+    .select("slug, published_at")
     .eq("published", true)
     .order("published_at", { ascending: false });
+
+  // A sitemap missing every blog URL would be cached and served to crawlers as
+  // if the posts were gone, so fail loudly and let them retry instead.
+  if (error) {
+    console.error("Sitemap: failed to load blog posts:", error);
+    return new Response("Sitemap temporarily unavailable", {
+      status: 503,
+      headers: { "Retry-After": "3600", "Cache-Control": "no-store" },
+    });
+  }
 
   const blogPostRoutes: SitemapRoute[] = (posts ?? []).map((post) => ({
     path: `/blog/${post.slug}`,
     changefreq: "monthly",
     priority: "0.6",
-    lastmod: formatLastmod(post.updated_at ?? post.published_at),
+    // Not updated_at: the posts trigger bumps it on every view-count increment.
+    lastmod: formatLastmod(post.published_at),
   }));
 
   // Only real, canonical, indexable pages belong in a sitemap — not URL fragments

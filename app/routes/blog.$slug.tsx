@@ -73,7 +73,8 @@ function buildPostJsonLd(post: BlogPost) {
         url: postUrl,
         mainEntityOfPage: postUrl,
         datePublished: published,
-        dateModified: post.updated_at || published,
+        // Not updated_at: the posts trigger bumps it on every view-count increment.
+        dateModified: published,
         author: { "@id": `${SITE_URL}/#person` },
         publisher: { "@id": `${SITE_URL}/#person` },
         ...(post.category ? { articleSection: post.category.name } : {}),

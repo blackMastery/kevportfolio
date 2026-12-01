@@ -118,6 +118,10 @@ async function withTimeout<T>(promise: Promise<T>, ms: number, timeoutMessage = 
   }
 }
 
+// Vercel function limit for this route (read by vercelPreset). Keep it above
+// CHATBOT_TIMEOUT_MS so our friendly timeout error fires before the platform's.
+export const config = { maxDuration: 30 };
+
 const CHATBOT_TIMEOUT_MS = 25_000;
 
 // Built from the site's own config (projects, services, FAQs, contact) so the
