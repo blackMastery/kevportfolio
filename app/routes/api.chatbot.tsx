@@ -3,6 +3,7 @@ import { OpenAI } from "openai";
 import { runGuardrails } from "@openai/guardrails";
 import { z } from "zod";
 import { Agent, type AgentInputItem, Runner, withTrace } from "@openai/agents";
+import { CHATBOT_KNOWLEDGE } from "~/lib/chatbotKnowledge.server";
 
 // Shared client for guardrails and file search
 const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
@@ -99,7 +100,8 @@ const classificationAgent = new Agent({
   }
 });
 
-// Utility to enforce an upper bound on operation time (helps avoid Vercel 10s timeouts)
+// Upper bound on a chatbot turn so a stuck model call fails with a clear message
+// instead of hanging the request (Vercel's own function limit is far higher).
 async function withTimeout<T>(promise: Promise<T>, ms: number, timeoutMessage = "Operation timed out"): Promise<T> {
   let timeoutId: NodeJS.Timeout;
   const timeoutPromise = new Promise<never>((_, reject) => {
@@ -116,96 +118,23 @@ async function withTimeout<T>(promise: Promise<T>, ms: number, timeoutMessage = 
   }
 }
 
-// Cache portfolio content at module initialization
-let cachedPortfolioContent: string | null = null;
-let portfolioContentPromise: Promise<string> | null = null;
+const CHATBOT_TIMEOUT_MS = 25_000;
 
-// Condensed portfolio content for faster API responses
-const PORTFOLIO_CONTENT_MD = `# Kevon Cadogan - Portfolio Information
+// Built from the site's own config (projects, services, FAQs, contact) so the
+// bot stays in sync with the pages. See app/lib/chatbotKnowledge.server.ts.
+const informationAgent = new Agent({
+  name: "Information agent",
+  instructions: `You are the assistant on Kevon Cadogan's website (kevoncadogan.com). Answer visitors' questions about Kevon, his services, pricing, process and past projects using only the knowledge base below. Be friendly, concise and professional, and write in the third person about Kevon. Quote prices exactly as given (starting prices, with the GYD figure first) and note that a fixed quote follows a free consultation. Include relevant links. If something isn't covered, say so politely and suggest booking a free consultation or emailing Kevon.
 
-**About:** Full-Stack Developer at V75 Inc. 5+ years building client-server applications. Skills: HTML, CSS, JavaScript (95%), Python (90%), SQL (90%), Dart (90%), Photoshop (55%), Figma (95%).
-
-**Technologies:** React, Next.js, Node.js, Express, MongoDB, PostgreSQL, Django, Flask, Angular, Vue.js, TypeScript, GraphQL, Docker, AWS, Git, Redux, Tailwind CSS, Bootstrap.
-
-**Contact:** Book a meeting: https://calendly.com/kev-cadogan300/new-meeting | Email: kev.cadogan300@gmail.com | Phone: +592 694 3827 | Location: Georgetown, Guyana | Freelance: Available
-
-**Services:**
-1. Website Development - Custom web solutions, e-commerce, B2B apps, admin panels
-2. DevOps - CI/CD with GitHub, AWS Boto3, Jenkins, Chef, Puppet, Ansible
-3. Machine Learning - AI/Neural Networks with Python, scikit-learn, NumPy
-4. Cloud - Server migrations, infrastructure planning, cost optimization
-
-**Projects:**
-1. Impact Business Solutions (https://www.impact-business-solutions.com/) - Marketing & business development agency since 2021
-2. Synergy Auto Zone (https://synergyautozone.vercel.app/) - Car-buying platform with transparent pricing
-3. Healthyzway (https://healthyzway.vercel.app/) - Premium SeaMoss Gel e-commerce
-4. SmartWasteGy (https://smartwaste-landing-page.vercel.app/) - Waste management platform for Guyana
-5. BizSetup (https://bizsetup-sandy.vercel.app/) - Professional online presence setup service ($597)
-
-**Education/Certifications:** Deep Neural Networks (TensorFlow), AWS Security, AWS Serverless, Neural Networks & Deep Learning, Sequence Models (RNNs, NLP, Transformers).
-
-**Social:** Twitter: @kevon_cadogan | LinkedIn: kevon-cadogan-113034a8 | GitHub: blackMastery`;
-
-async function loadPortfolioContent(): Promise<string> {
-  if (cachedPortfolioContent !== null) {
-    return cachedPortfolioContent;
+${CHATBOT_KNOWLEDGE}`,
+  model: "gpt-4o-mini",
+  modelSettings: {
+    temperature: 0.5,
+    topP: 0.9,
+    maxTokens: 350,
+    store: true
   }
-
-  // Use static, embedded markdown content
-  cachedPortfolioContent = PORTFOLIO_CONTENT_MD;
-  return PORTFOLIO_CONTENT_MD;
-}
-
-function getPortfolioContent(): string {
-  if (cachedPortfolioContent !== null) {
-    return cachedPortfolioContent;
-  }
-  
-  // Start loading if not already started
-  if (!portfolioContentPromise) {
-    portfolioContentPromise = loadPortfolioContent();
-  }
-  
-  // Return fallback while loading (will be updated when loaded)
-  return "# Portfolio Text Content Documentation\n\nThis document contains all text content from the main portfolio components.";
-}
-
-// Initialize cache on module load (server-side only)
-if (typeof process !== "undefined") {
-  portfolioContentPromise = loadPortfolioContent();
-}
-
-// Create information agent lazily with portfolio content
-let informationAgent: Agent | null = null;
-
-async function getInformationAgent(): Promise<Agent> {
-  if (informationAgent) {
-    return informationAgent;
-  }
-  
-  // Ensure portfolio content is loaded
-  if (portfolioContentPromise) {
-    await portfolioContentPromise;
-  }
-  
-  const portfolioContent = getPortfolioContent();
-  
-  informationAgent = new Agent({
-    name: "Information agent",
-    instructions: `Answer questions about Kevon Cadogan's portfolio using the content below. Be friendly, concise, and professional. If you don't know something, say so politely.
-
-${portfolioContent}`,
-    model: "gpt-4o-mini",
-    modelSettings: {
-      temperature: 0.7,
-      topP: 0.9,
-      maxTokens: 256,
-      store: true
-    }
-  });
-  
-  return informationAgent;
-}
+});
 
 type WorkflowInput = { 
   input_as_text: string;
@@ -267,9 +196,8 @@ export const runWorkflow = async (workflow: WorkflowInput) => {
     });
     // Skip guardrails for performance - go straight to information agent
     // Guardrails can be re-enabled if needed, but they add significant latency
-    const agent = await getInformationAgent();
     const informationAgentResultTemp = await runner.run(
-      agent,
+      informationAgent,
       [
         ...conversationHistory
       ]
@@ -362,7 +290,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     // Enforce an internal timeout to avoid Vercel function timeouts
     const result = await withTimeout(
       runWorkflow(workflowInput),
-      8000,
+      CHATBOT_TIMEOUT_MS,
       "The chatbot is taking too long to respond. Please try again in a moment."
     );
 
@@ -400,7 +328,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     let statusCode = 500;
     
     if (error instanceof Error) {
-      if (error.message.includes("timeout") || error.message.includes("ETIMEDOUT")) {
+      if (/timeout|timed out|too long|ETIMEDOUT/i.test(error.message)) {
         errorMessage = "Request timed out. Please try again.";
         statusCode = 504;
       } else if (error.message.includes("API key")) {
