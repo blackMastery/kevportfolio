@@ -1,19 +1,10 @@
 import { Link } from "@remix-run/react";
 import { motion, useReducedMotion } from "framer-motion";
-import { useEffect, useRef } from "react";
-import Typed from "typed.js";
 import { CALENDLY_URL } from "~/config/contact";
 import { Spotlight } from "@/components/ui/spotlight";
 
 // Kept in sync with the <link rel="preload"> in root.tsx — this is the LCP image.
 const HERO_PORTRAIT = "/img/kevon-cadogan-portrait-cutout.webp";
-
-/** Each role carries its own article so "Agentic" reads "an", not "a". */
-const ROLES = [
-  "a Website Developer",
-  "an Agentic AI Engineer",
-  "a Mobile Developer",
-];
 
 /** Headline figures mirror the numbers published on the /about facts section. */
 const STATS = [
@@ -21,35 +12,6 @@ const STATS = [
   { value: "32", label: "Happy clients", short: "Clients" },
   { value: "5+", label: "Years building", short: "Years" },
 ];
-
-function TypedRoles() {
-  const el = useRef<HTMLSpanElement>(null);
-
-  useEffect(() => {
-    if (!el.current) return;
-
-    const typed = new Typed(el.current, {
-      strings: ROLES,
-      typeSpeed: 70,
-      backSpeed: 3,
-      backDelay: 1000,
-      loop: true,
-    });
-
-    return () => typed.destroy();
-  }, []);
-
-  return (
-    <>
-      {/* The cursor animation is noise to a screen reader, so the roles are
-          exposed once as static text and the animated node is hidden. */}
-      <span className="sr-only">{ROLES.join(", ")}</span>
-      <span ref={el} aria-hidden="true">
-        a Website Developer
-      </span>
-    </>
-  );
-}
 
 export default function Hero() {
   const reduceMotion = useReducedMotion();
@@ -102,38 +64,34 @@ export default function Hero() {
         <div className="self-center py-6 text-center sm:py-10 lg:py-24 lg:text-left">
           <motion.p
             {...rise(0)}
-            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-xs font-medium text-gray-200 backdrop-blur-sm sm:px-4 sm:text-sm"
+            className="inline-flex items-center rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-xs font-semibold text-gray-200 backdrop-blur-sm sm:px-4 sm:text-sm"
           >
-            <span className="relative flex h-2 w-2" aria-hidden="true">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75 motion-reduce:animate-none" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-            </span>
-            Available for new projects
+            Software Engineer &amp; Technology Solutions Consultant
           </motion.p>
 
           <motion.h1
             {...rise(0.05)}
-            className="mt-5 font-raleway text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl md:text-6xl xl:text-7xl"
+            className="mt-5 font-raleway text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-4xl md:text-5xl xl:text-6xl"
           >
-            Kevon Cadogan
+            I help businesses solve problems through{" "}
+            <span className="text-primary">technology.</span>
           </motion.h1>
 
           <motion.p
             {...rise(0.1)}
-            className="mt-3 font-open-sans text-xl text-gray-300 sm:text-2xl md:text-3xl"
+            className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-gray-300/90 sm:text-base md:mt-6 md:text-lg lg:mx-0"
           >
-            I&apos;m{" "}
-            <span className="font-semibold text-primary">
-              <TypedRoles />
-            </span>
+            From building your next mobile application to connecting your
+            inventory, sales and online store, I help businesses and
+            entrepreneurs turn their challenges into practical digital solutions.
           </motion.p>
 
           <motion.p
             {...rise(0.15)}
-            className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-gray-300/90 sm:text-base md:mt-6 md:text-lg lg:mx-0"
+            className="mx-auto mt-3 max-w-xl text-xs text-gray-400 sm:text-sm lg:mx-0"
           >
-            Full-stack developer in Georgetown, Guyana, building fast, reliable web
-            and mobile products — and the agentic AI that makes them smarter.
+            Based in Guyana. Building solutions for businesses locally and
+            internationally.
           </motion.p>
 
           <motion.div
@@ -146,7 +104,7 @@ export default function Hero() {
               rel="noopener noreferrer"
               className="group inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-white sm:px-7 sm:py-3.5 sm:text-base shadow-lg shadow-primary/25 transition hover:-translate-y-0.5 hover:bg-primary-hover hover:shadow-xl hover:shadow-primary/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:hover:translate-y-0"
             >
-              Book a Meeting
+              Let&apos;s Discuss Your Project
               <svg
                 className="h-4 w-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none"
                 viewBox="0 0 24 24"
@@ -162,7 +120,7 @@ export default function Hero() {
               to="/portfolio"
               className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/[0.04] px-5 py-3 text-sm font-semibold text-white sm:px-7 sm:py-3.5 sm:text-base backdrop-blur-sm transition hover:border-white/40 hover:bg-white/[0.1] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              View My Work
+              Explore My Work
             </Link>
           </motion.div>
 

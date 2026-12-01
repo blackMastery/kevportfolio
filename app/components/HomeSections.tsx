@@ -12,6 +12,15 @@ import { portfolioProjectPath, portfolioProjects } from "~/data/portfolioProject
 
 const FEATURED_COUNT = 3;
 
+const CHALLENGES = [
+  "Spending too much time managing paperwork and spreadsheets?",
+  "Want to sell online but struggling with payment options in Guyana?",
+  "Managing your website and store inventory separately?",
+  "Have a business idea but need someone to build it?",
+  "Already have software that isn't meeting your needs?",
+  "Looking to introduce AI into your business?",
+];
+
 const PROCESS_STEPS = [
   {
     title: "Free discovery call",
@@ -50,6 +59,56 @@ export default function HomeSections() {
 
   return (
     <>
+      {/* ---------- challenges ---------- */}
+      <section className="bg-gray-50 px-4 py-16 md:py-24" aria-labelledby="home-challenges">
+        <div className="mx-auto max-w-6xl">
+          <div className="mx-auto mb-10 max-w-3xl text-center md:mb-12">
+            <h2
+              id="home-challenges"
+              className="mb-4 font-raleway text-3xl font-bold text-gray-800 sm:text-4xl"
+            >
+              What challenges is your business facing?
+            </h2>
+            <div className="mx-auto mb-5 h-1 w-20 bg-primary" />
+            <p className="text-base leading-relaxed text-gray-600 md:text-lg">
+              Technology should make running your business easier, not more complicated.
+            </p>
+          </div>
+
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {CHALLENGES.map((challenge) => (
+              <li
+                key={challenge}
+                className="flex items-start gap-3 rounded-xl border border-gray-200 bg-white p-5 shadow-sm"
+              >
+                <span
+                  className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary"
+                  aria-hidden="true"
+                >
+                  ?
+                </span>
+                <p className="text-base leading-relaxed text-gray-700">{challenge}</p>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-10 flex flex-col items-center gap-4 text-center md:mt-12">
+            <p className="text-lg font-semibold text-gray-800 md:text-xl">
+              Let&apos;s find a solution that works for your business.
+            </p>
+            <a
+              href={CALENDLY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-primary-hover sm:text-base"
+            >
+              Let&apos;s Discuss Your Project
+              <ArrowIcon />
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* ---------- services ---------- */}
       <section id="services" className="bg-white px-4 py-16 md:py-24" aria-labelledby="home-services">
         <div className="mx-auto max-w-6xl">

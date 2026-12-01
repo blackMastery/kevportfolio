@@ -61,43 +61,26 @@ export default function About() {
 
           <motion.div variants={itemVariants} className="order-1 lg:order-2">
             <h3 className="text-3xl font-semibold text-gray-800 mb-2">
-              Full-Stack Developer
+              More than a software developer
             </h3>
             <div className="text-gray-600 text-lg mb-8 leading-relaxed mt-4 space-y-4">
               <p>
-                I am a passionate and detail-oriented{" "}
-                <strong className="text-gray-800">Full-Stack Software Developer</strong> with over
-                five years of experience designing and building modern web applications, mobile
-                apps, and AI-powered solutions.
+                I&apos;m <strong className="text-gray-800">Kevon Cadogan</strong>, a Guyana-based{" "}
+                <strong className="text-gray-800">full-stack software engineer</strong> with
+                experience building web applications, mobile applications and custom business
+                software.
               </p>
               <p>
-                My expertise spans frontend and backend development, working with technologies such
-                as{" "}
+                My approach goes beyond writing code. I work directly with businesses to understand
+                their challenges, identify opportunities for improvement and develop practical
+                technology solutions.
+              </p>
+              <p>
+                Whether you&apos;re launching a startup, modernizing an established business or
+                improving an existing application,{" "}
                 <strong className="text-gray-800">
-                  React, Next.js, React Native, Flutter, Angular, Node.js, Python, Django, PostgreSQL, MySQL,
-                  and MongoDB
-                </strong>
-                .
-              </p>
-              <p>
-                Beyond traditional software development, I specialize in building{" "}
-                <strong className="text-gray-800">
-                  AI-powered applications, intelligent AI agents, and agentic workflows
-                </strong>{" "}
-                that automate business processes, enhance productivity, and deliver smarter user
-                experiences.
-              </p>
-              <p>
-                With a strong foundation in agile project management, problem-solving, and scalable
-                software architecture, I transform complex ideas into reliable, user-friendly
-                digital solutions.
-              </p>
-              <p>
-                Whether it's a business website, a custom web platform, a cross-platform mobile
-                application, or an intelligent AI solution,{" "}
-                <strong className="text-gray-800">
-                  my goal is to deliver high-quality, innovative software that solves real-world
-                  problems and helps businesses grow.
+                  I can help you navigate the process from planning to implementation and ongoing
+                  support.
                 </strong>
               </p>
             </div>

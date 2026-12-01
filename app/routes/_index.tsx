@@ -7,8 +7,8 @@ import Footer from "~/components/Footer";
 import { CALENDLY_URL, CONTACT_EMAIL } from "~/config/contact";
 
 export const meta: MetaFunction = () => {
-  const title = "Full-Stack & AI Developer in Georgetown, Guyana | Kevon Cadogan";
-  const description = "Full-stack developer & AI engineer in Georgetown, Guyana with 5+ years building web apps, mobile apps, and AI agents using React, Next.js, Node.js and Python.";
+  const title = "Software Engineer & Technology Consultant in Guyana | Kevon Cadogan";
+  const description = "Guyana-based software engineer providing custom software, mobile apps, e-commerce, AI solutions, payment integration and business automation services.";
   const keywords = "full-stack developer, AI developer, AI engineer, AI agents, agentic workflows, AI automation, React developer, Next.js developer, React Native, Flutter, Angular, Node.js, Python, Django, PostgreSQL, MongoDB, mobile app developer, web developer Guyana, software developer Georgetown, freelance developer";
   const siteUrl = "https://www.kevoncadogan.com";
   // 1200x630 social card (WhatsApp / Facebook / X link previews). Must stay in
