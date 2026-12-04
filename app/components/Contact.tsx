@@ -1,30 +1,10 @@
 import { motion, useInView } from "framer-motion";
-import { useEffect, useRef } from "react";
-import { CALENDLY_URL, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF } from "~/config/contact";
+import { useRef } from "react";
+import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF, WHATSAPP_URL } from "~/config/contact";
 
 export default function Contact() {
   const ref = useRef(null);
-  const calendlyRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, amount: 0.3 });
-
-  useEffect(() => {
-    if (!isInView || !calendlyRef.current) return;
-
-    const link = document.createElement("link");
-    link.href = "https://assets.calendly.com/assets/external/widget.css";
-    link.rel = "stylesheet";
-    document.head.appendChild(link);
-
-    const script = document.createElement("script");
-    script.src = "https://assets.calendly.com/assets/external/widget.js";
-    script.async = true;
-    document.body.appendChild(script);
-
-    return () => {
-      document.head.removeChild(link);
-      document.body.removeChild(script);
-    };
-  }, [isInView]);
 
   const contactInfo = [
     {
@@ -33,9 +13,9 @@ export default function Contact() {
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
         </svg>
       ),
-      title: "Book a Meeting:",
-      content: "Schedule a call on Calendly",
-      href: CALENDLY_URL,
+      title: "WhatsApp:",
+      content: "Message me on WhatsApp",
+      href: WHATSAPP_URL,
     },
     {
       icon: (
@@ -91,7 +71,7 @@ export default function Contact() {
           <h2 className="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Contact</h2>
           <div className="w-20 h-1 bg-primary mx-auto"></div>
           <p className="mt-6 text-lg text-gray-600 max-w-2xl mx-auto">
-            The fastest way to reach me is to book a meeting. Pick a time that works for you below.
+            The fastest way to reach me is on WhatsApp. Send a message and let&apos;s talk about your project.
           </p>
         </motion.div>
 
@@ -103,23 +83,22 @@ export default function Contact() {
         >
           <motion.div variants={itemVariants} className="space-y-8">
             <div className="bg-white rounded-xl p-8 shadow-lg">
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-                <h3 className="text-2xl font-semibold text-gray-800">Book a Meeting</h3>
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                  <h3 className="text-2xl font-semibold text-gray-800">Book a Meeting</h3>
+                  <p className="mt-2 text-gray-600">
+                    Message me on WhatsApp and we&apos;ll find a time that works for you.
+                  </p>
+                </div>
                 <a
-                  href={CALENDLY_URL}
+                  href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-primary text-white font-semibold hover:bg-primary-hover transition-colors"
+                  className="inline-flex shrink-0 items-center justify-center px-6 py-3 rounded-lg bg-primary text-white font-semibold hover:bg-primary-hover transition-colors"
                 >
-                  Open in Calendly
+                  Chat on WhatsApp
                 </a>
               </div>
-              <div
-                ref={calendlyRef}
-                className="calendly-inline-widget rounded-lg overflow-hidden"
-                data-url={CALENDLY_URL}
-                style={{ minWidth: "320px", height: "700px" }}
-              />
             </div>
 
             <div className="bg-white rounded-xl p-8 shadow-lg">

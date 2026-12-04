@@ -4,7 +4,7 @@ import Header from "~/components/Header";
 import Hero, { HERO_PORTRAIT } from "~/components/Hero";
 import HomeSections from "~/components/HomeSections";
 import Footer from "~/components/Footer";
-import { CALENDLY_URL, CONTACT_EMAIL } from "~/config/contact";
+import { CONTACT_EMAIL, WHATSAPP_URL } from "~/config/contact";
 
 // Preload only here: the portrait is the homepage LCP image and appears on no other page.
 export const links: LinksFunction = () => [
@@ -168,7 +168,8 @@ export default function Index() {
         "contactPoint": {
           "@type": "ContactPoint",
           "contactType": "customer service",
-          "url": CALENDLY_URL
+          "url": WHATSAPP_URL,
+          "telephone": "+592-694-3827"
         },
         "sameAs": [
           "https://github.com/blackMastery",

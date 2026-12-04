@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Link } from "@remix-run/react";
 import Header from "~/components/Header";
 import Footer from "~/components/Footer";
-import { CALENDLY_URL } from "~/config/contact";
+import { WHATSAPP_URL } from "~/config/contact";
 import { SERVICE_PAGES } from "~/config/services";
 import { buildPageMeta, SITE_URL } from "~/components/SectionPageLayout";
 
@@ -190,7 +190,7 @@ export function ServiceCTA() {
         Book a free consultation and let&apos;s talk about what you need and how I can help.
       </p>
       <a
-        href={CALENDLY_URL}
+        href={WHATSAPP_URL}
         target="_blank"
         rel="noopener noreferrer"
         className="inline-block rounded-full bg-gradient-to-r from-primary to-primary-hover px-8 py-3 font-semibold text-white shadow-lg transition-all hover:shadow-xl"

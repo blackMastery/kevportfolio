@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { CALENDLY_URL } from "~/config/contact";
+import { WHATSAPP_URL } from "~/config/contact";
 
 export default function About() {
   const ref = useRef(null);
@@ -114,12 +114,12 @@ export default function About() {
                   <span className="text-gray-700">
                     <strong>Contact:</strong>{" "}
                     <a
-                      href={CALENDLY_URL}
+                      href={WHATSAPP_URL}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-primary hover:underline"
                     >
-                      Book a meeting
+                      Message me on WhatsApp
                     </a>
                   </span>
                 </div>

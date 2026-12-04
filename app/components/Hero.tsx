@@ -1,6 +1,6 @@
 import { Link } from "@remix-run/react";
 import { motion, useReducedMotion } from "framer-motion";
-import { CALENDLY_URL } from "~/config/contact";
+import { WHATSAPP_URL } from "~/config/contact";
 import { Spotlight } from "@/components/ui/spotlight";
 
 // The homepage LCP image; _index.tsx preloads it via its `links` export.
@@ -99,7 +99,7 @@ export default function Hero() {
             className="mt-6 flex flex-row items-center justify-center gap-3 sm:mt-8 lg:justify-start"
           >
             <a
-              href={CALENDLY_URL}
+              href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="group inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-white sm:px-7 sm:py-3.5 sm:text-base shadow-lg shadow-primary/25 transition hover:-translate-y-0.5 hover:bg-primary-hover hover:shadow-xl hover:shadow-primary/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:hover:translate-y-0"

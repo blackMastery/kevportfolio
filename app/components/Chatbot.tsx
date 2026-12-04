@@ -2,7 +2,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useState, useRef, useEffect, useCallback } from "react";
 import { Form } from "@remix-run/react";
 import ReactMarkdown from "react-markdown";
-import { CALENDLY_URL } from "~/config/contact";
+import { WHATSAPP_URL } from "~/config/contact";
 
 interface Message {
   id: string;
@@ -233,7 +233,7 @@ export default function Chatbot() {
       const assistantMessage: Message = {
         id: (Date.now() + 1).toString(),
         role: "assistant",
-        content: `I'm sorry, something went wrong. Please try again or book a meeting at ${CALENDLY_URL}.`,
+        content: `I'm sorry, something went wrong. Please try again or message me on WhatsApp at ${WHATSAPP_URL}.`,
         timestamp: new Date(),
       };
       setMessages((prev) => [...prev, assistantMessage]);

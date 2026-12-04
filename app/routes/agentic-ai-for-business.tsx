@@ -1,5 +1,4 @@
 import type { MetaFunction } from "@remix-run/node";
-import { Link } from "@remix-run/react";
 import ServicePageLayout, {
   buildServiceMeta,
   buildServiceJsonLd,
@@ -8,7 +7,7 @@ import ServicePageLayout, {
   OtherServices,
 } from "~/components/ServicePageLayout";
 import { SERVICE_FAQS } from "~/config/serviceFaqs";
-import { CALENDLY_URL } from "~/config/contact";
+import { WHATSAPP_URL } from "~/config/contact";
 
 const PATH = "/agentic-ai-for-business";
 const FAQS = SERVICE_FAQS[PATH] ?? [];
@@ -57,12 +56,12 @@ export default function AgenticAiForBusiness() {
     >
       {/* Hero CTAs */}
       <div className="mb-12 flex flex-col gap-3 sm:flex-row">
-        <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className={PRIMARY_BTN}>
+        <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={PRIMARY_BTN}>
           Book a Free Discovery Call
         </a>
-        <Link to="/contact" className={SECONDARY_BTN}>
+        <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={SECONDARY_BTN}>
           Request an AI Audit
-        </Link>
+        </a>
       </div>
 
       {/* TL;DR */}
@@ -84,13 +83,13 @@ export default function AgenticAiForBusiness() {
         />
         <p className="mt-4 leading-relaxed text-gray-600">
           First step is free:{" "}
-          <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
             book a discovery call
           </a>{" "}
           or{" "}
-          <Link to="/contact" className="text-primary hover:underline">
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
             request an AI audit
-          </Link>
+          </a>
           .
         </p>
       </section>
@@ -196,9 +195,9 @@ export default function AgenticAiForBusiness() {
         </div>
 
         <div className="mt-8">
-          <Link to="/contact" className={PRIMARY_BTN}>
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={PRIMARY_BTN}>
             Start With a Free AI Audit
-          </Link>
+          </a>
         </div>
       </section>
 
@@ -269,9 +268,9 @@ export default function AgenticAiForBusiness() {
           moves the business forward.
         </p>
         <div className="mt-6">
-          <Link to="/contact" className={PRIMARY_BTN}>
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={PRIMARY_BTN}>
             Book a Business Consultation
-          </Link>
+          </a>
         </div>
       </section>
 
@@ -309,9 +308,9 @@ export default function AgenticAiForBusiness() {
             referencing relevant compliance standards, certifications, or completed
             public-sector engagements. */}
         <div className="mt-6">
-          <Link to="/contact" className={PRIMARY_BTN}>
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={PRIMARY_BTN}>
             Request a Public-Sector Briefing
-          </Link>
+          </a>
         </div>
       </section>
 
@@ -379,9 +378,9 @@ export default function AgenticAiForBusiness() {
 
       <p className="mt-6 text-center text-gray-600">
         Prefer to start with a roadmap?{" "}
-        <Link to="/contact" className="text-primary hover:underline">
+        <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
           Request an AI audit
-        </Link>{" "}
+        </a>{" "}
         and I&apos;ll identify exactly where AI can save you time and money.
       </p>
 

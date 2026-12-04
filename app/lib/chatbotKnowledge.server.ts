@@ -6,7 +6,7 @@
 // components (about, process, resume) is restated here — keep it in sync with
 // About.tsx, Hero.tsx, HomeSections.tsx and Resume.tsx.
 
-import { CALENDLY_URL, CONTACT_EMAIL, CONTACT_PHONE } from "~/config/contact";
+import { WHATSAPP_URL, CONTACT_EMAIL, CONTACT_PHONE } from "~/config/contact";
 import { SERVICE_PAGES } from "~/config/services";
 import { SERVICE_FAQS } from "~/config/serviceFaqs";
 import { portfolioProjectPath, portfolioProjects } from "~/data/portfolioProjects";
@@ -48,7 +48,7 @@ const SOCIAL = `GitHub: https://github.com/blackMastery | LinkedIn: https://www.
 
 function contactSection(): string {
   return `## Contact
-Book a free consultation: ${CALENDLY_URL}
+Book a free consultation / chat on WhatsApp: ${WHATSAPP_URL}
 Email: ${CONTACT_EMAIL} | Phone: ${CONTACT_PHONE} | Location: Georgetown, Guyana | Contact page: ${SITE_URL}/contact
 ${SOCIAL}`;
 }

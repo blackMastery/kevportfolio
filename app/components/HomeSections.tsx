@@ -1,5 +1,5 @@
 import { Link } from "@remix-run/react";
-import { CALENDLY_URL } from "~/config/contact";
+import { WHATSAPP_URL } from "~/config/contact";
 import { SERVICE_PAGES } from "~/config/services";
 import { portfolioProjectPath, portfolioProjects } from "~/data/portfolioProjects";
 
@@ -97,7 +97,7 @@ export default function HomeSections() {
               Let&apos;s find a solution that works for your business.
             </p>
             <a
-              href={CALENDLY_URL}
+              href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-primary-hover sm:text-base"
@@ -278,19 +278,19 @@ export default function HomeSections() {
           </p>
           <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a
-              href={CALENDLY_URL}
+              href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-block rounded-full bg-primary px-8 py-3 font-semibold text-white shadow-lg transition-colors hover:bg-primary-hover"
             >
               Book a Meeting
             </a>
-            <Link
-              to="/contact"
+            <a
+              href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"
               className="inline-block rounded-full border border-white/30 px-8 py-3 font-semibold text-white transition-colors hover:border-white/60 hover:bg-white/10"
             >
               Contact Me
-            </Link>
+            </a>
           </div>
         </div>
       </section>

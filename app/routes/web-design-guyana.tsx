@@ -1,4 +1,5 @@
 import type { MetaFunction } from "@remix-run/node";
+import { WHATSAPP_URL } from "~/config/contact";
 import { Link } from "@remix-run/react";
 import ServicePageLayout, {
   buildServiceMeta,
@@ -81,9 +82,9 @@ export default function WebDesignGuyana() {
             portfolio
           </Link>
           , or{" "}
-          <Link to="/contact" className="text-primary hover:underline">
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
             get in touch
-          </Link>{" "}
+          </a>{" "}
           to talk through your project.
         </p>
       </section>

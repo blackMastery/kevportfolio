@@ -4,7 +4,7 @@ import { Link, isRouteErrorResponse, useLoaderData, useRouteError } from "@remix
 import Header from "~/components/Header";
 import Footer from "~/components/Footer";
 import { buildPageMeta } from "~/components/SectionPageLayout";
-import { CALENDLY_URL } from "~/config/contact";
+import { WHATSAPP_URL } from "~/config/contact";
 import {
   getPortfolioProject,
   portfolioProjectPath,
@@ -271,7 +271,7 @@ export default function PortfolioProjectPage() {
                       Book a free consultation and let&apos;s talk about your project.
                     </p>
                     <a
-                      href={CALENDLY_URL}
+                      href={WHATSAPP_URL}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-block rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-gray-100"

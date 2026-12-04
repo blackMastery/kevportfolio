@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { CALENDLY_URL, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF } from "~/config/contact";
+import { WHATSAPP_URL, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF } from "~/config/contact";
 import { SERVICE_PAGES } from "~/config/services";
 import { SECTION_PAGES } from "~/config/sections";
 
@@ -128,8 +128,8 @@ export default function Footer() {
                 <svg className="w-5 h-5 text-primary mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                 </svg>
-                <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-primary transition-colors text-sm lg:text-base">
-                  Book a Meeting
+                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-primary transition-colors text-sm lg:text-base">
+                  Chat on WhatsApp
                 </a>
               </li>
               <li className="flex items-start space-x-3">

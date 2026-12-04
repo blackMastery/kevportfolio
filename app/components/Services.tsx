@@ -1,7 +1,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Link } from "@remix-run/react";
-import { CALENDLY_URL } from "~/config/contact";
+import { WHATSAPP_URL } from "~/config/contact";
 import { SERVICE_PAGES } from "~/config/services";
 
 /** Outline icon paths (24x24) keyed by service page path. */
@@ -97,7 +97,7 @@ export default function Services() {
             Ready to start your next project? Book a free consultation.
           </p>
           <motion.a
-            href={CALENDLY_URL}
+            href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block bg-gradient-to-r from-primary to-primary-hover text-white px-6 md:px-8 py-3 md:py-4 rounded-full font-semibold text-base md:text-lg shadow-lg hover:shadow-xl transition-all duration-300"
