@@ -9,6 +9,7 @@ import ServicePageLayout, {
   OtherServices,
 } from "~/components/ServicePageLayout";
 import { SERVICE_FAQS } from "~/config/serviceFaqs";
+import { MobileAppsTeaser } from "~/components/MobileApps";
 
 const PATH = "/mobile-app-development-guyana";
 const FAQS = SERVICE_FAQS[PATH] ?? [];
@@ -75,9 +76,10 @@ export default function MobileAppDevelopmentGuyana() {
         <p className="mb-4 leading-relaxed text-gray-600">
           I&apos;ll work with you from the first sketch through to a published app — planning,
           design, development, testing, and store submission. If your app needs a website or
-          admin panel too, I can build that as part of the same project. See related work in my{" "}
-          <Link to="/portfolio" className="text-primary hover:underline">
-            portfolio
+          admin panel too, I can build that as part of the same project. See the apps I&apos;ve
+          shipped in my{" "}
+          <Link to="/portfolio/mobile-apps" className="text-primary hover:underline">
+            mobile app portfolio
           </Link>{" "}
           or{" "}
           <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
@@ -86,6 +88,14 @@ export default function MobileAppDevelopmentGuyana() {
           .
         </p>
       </section>
+
+      <div className="mt-10">
+        <MobileAppsTeaser
+          heading="Apps I've shipped"
+          intro="Live on the App Store and Google Play, built for businesses in Guyana."
+          className="rounded-xl bg-gray-50"
+        />
+      </div>
 
       <ServiceFAQ faqs={FAQS} />
 

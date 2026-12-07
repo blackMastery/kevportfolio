@@ -3,6 +3,7 @@ import { SERVICE_PAGES } from "~/config/services";
 import { SECTION_PAGES } from "~/config/sections";
 import { createServerClientHandler } from "~/config/supabase";
 import { portfolioProjectPath, portfolioProjects } from "~/data/portfolioProjects";
+import { MOBILE_APPS_PATH } from "~/data/mobileApps";
 
 type SitemapRoute = {
   path: string;
@@ -64,6 +65,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
       changefreq: "monthly",
       priority: "0.6",
     })),
+    { path: MOBILE_APPS_PATH, changefreq: "monthly", priority: "0.7" },
     ...portfolioProjects.map((project) => ({
       path: portfolioProjectPath(project),
       changefreq: "monthly",

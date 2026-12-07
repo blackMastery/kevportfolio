@@ -1,6 +1,7 @@
 import type { LinksFunction, MetaFunction } from "@remix-run/node";
 import SectionPageLayout, { buildPageMeta } from "~/components/SectionPageLayout";
 import Portfolio from "~/components/Portfolio";
+import { MobileAppsTeaser } from "~/components/MobileApps";
 import {
   portfolioPriorityBanners,
   portfolioProjectNames,
@@ -50,10 +51,11 @@ export default function PortfolioPage() {
         <p className="text-sm leading-relaxed text-white xs:text-base sm:text-lg">
           A selection of live websites and web applications I&apos;ve designed and built for
           businesses in Guyana and the Caribbean — from e-commerce and retail to travel and
-          marketing agencies.
+          marketing agencies — plus iOS and Android apps live on the App Store and Google Play.
         </p>
       </div>
       <Portfolio />
+      <MobileAppsTeaser />
     </SectionPageLayout>
   );
 }

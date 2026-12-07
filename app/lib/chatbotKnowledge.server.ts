@@ -10,6 +10,7 @@ import { WHATSAPP_URL, CONTACT_EMAIL, CONTACT_PHONE } from "~/config/contact";
 import { SERVICE_PAGES } from "~/config/services";
 import { SERVICE_FAQS } from "~/config/serviceFaqs";
 import { portfolioProjectPath, portfolioProjects } from "~/data/portfolioProjects";
+import { MOBILE_APPS_PATH, mobileProjectPath, mobileProjects } from "~/data/mobileApps";
 
 const SITE_URL = "https://www.kevoncadogan.com";
 
@@ -90,6 +91,26 @@ ${projects}
 All work: ${SITE_URL}/portfolio`;
 }
 
+function mobileAppsSection(): string {
+  const apps = mobileProjects
+    .map((p) => {
+      const stores = p.apps
+        .map((app) => {
+          const links = [
+            app.appStoreUrl && `App Store: ${app.appStoreUrl}`,
+            app.googlePlayUrl && `Google Play: ${app.googlePlayUrl}`,
+          ].filter(Boolean);
+          return `${app.name} (${app.audience.toLowerCase()}) — ${links.join(" | ")}`;
+        })
+        .join("; ");
+      return `- ${p.name} [${p.category}, ${p.year}] — ${p.tagline} Apps: ${stores} | Showcase: ${SITE_URL}${mobileProjectPath(p)}`;
+    })
+    .join("\n");
+  return `## Mobile apps (${mobileProjects.length} products, live on the App Store and Google Play)
+${apps}
+All mobile work: ${SITE_URL}${MOBILE_APPS_PATH}`;
+}
+
 function siteSection(): string {
   return `## Website pages
 Home ${SITE_URL}/ | About ${SITE_URL}/about | Services ${SITE_URL}/services | Portfolio ${SITE_URL}/portfolio | Resume ${SITE_URL}/resume | Blog ${SITE_URL}/blog (articles on web development and AI) | Contact ${SITE_URL}/contact`;
@@ -104,6 +125,7 @@ export const CHATBOT_KNOWLEDGE = [
   PROCESS,
   faqSection(),
   projectsSection(),
+  mobileAppsSection(),
   SKILLS,
   RESUME,
   siteSection(),
